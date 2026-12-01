@@ -1,11 +1,11 @@
-JavaScript
+JavaScript 
 
 document.addEventListener("DOMContentLoaded", function () {
     const input = document.getElementById("userInput");
     const sendButton = document.getElementById("sendButton");
     const chatBox = document.getElementById("chatBox");
 
-    if (!input || !sendButton || !chatBox) {
+    if (!input || !sendButton || !chatBox) {hai 
         console.error("Chat elements not found");
         return;
     }
