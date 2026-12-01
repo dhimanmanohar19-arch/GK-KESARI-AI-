@@ -5,7 +5,7 @@ import json
 from flask import Flask, render_template, request, jsonify
 from google import genai
 
-app = 
+app = Flask(__name__)
    "A": "विकल्प A",
    "B": "विकल्प B",
    "C": "विकल्प C",
