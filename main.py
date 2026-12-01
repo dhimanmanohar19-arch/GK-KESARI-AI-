@@ -2,12 +2,16 @@
 
 import os
 import json
+
 from flask import Flask, render_template, request, jsonify
 from google import genai
 
 app = Flask(__name__)
-   "A": "विकल्प A",
-   "B": "विकल्प B",
+
+API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+
+client = genai.Client(api_key=API_KEY) if API_KEY else None
+
    "C": "विकल्प C",
    "D": "विकल्प D"
  }},
