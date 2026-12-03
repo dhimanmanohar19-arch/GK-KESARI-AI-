@@ -1,21 +1,77 @@
 
 
 
+<!HTML
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GK KESARI AI</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:18px;
- background:#101827;color:white;
- font-family:Arial,sans-serif;
-}
-.container{
- max-width:600px;margin:25px auto;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GK KESARI AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🦁 GK KESARI AI</div>
+    <div class="status">● AI ONLINE</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>नमस्कार! स्वागत है आपका</h1>
+        <p>आपका अपना स्मार्ट ज्ञान साथी</p>
+    </section>
+
+    <section class="robot-section">
+        <div class="robot">🤖</div>
+        <h2>Kesari AI Assistant</h2>
+        <p>मुझसे कुछ भी पूछिए।</p>
+        <button class="mic-button" onclick="startVoice()">🎙️</button>
+        <p class="hint">बोलकर सवाल पूछने के लिए माइक दबाएँ</p>
+    </section>
+
+    <section class="categories">
+        <button onclick="setTopic('भारत का सामान्य ज्ञान')">🇮🇳 GK ज्ञान</button>
+        <button onclick="setTopic('आज का राशिफल')">🔮 राशिफल</button>
+        <button onclick="setTopic('English vocabulary और grammar')">📚 English</button>
+    </section>
+
+    <section class="question-area">
+        <h3>💡 अपना सवाल पूछें</h3>
+
+        <textarea id="question"
+        placeholder="यहाँ अपना सवाल लिखें..."></textarea>
+
+        <button class="ask-button" onclick="askAI()">
+            पूछें ➜
+        </button>
+
+        <button class="new-button" onclick="newQuestion()">
+            ✨ नया GK प्रश्न
+        </button>
+    </section>
+
+    <section class="answer-area">
+        <h3>🤖 KESARI AI का जवाब</h3>
+        <div id="answer">आपका जवाब यहाँ दिखाई देगा।</div>
+        <button class="speak-button" onclick="speakAnswer()">
+            🔊 जवाब सुनें
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 GK KESARI AI | आपका ज्ञान, हमारी पहचान
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
+:25px auto;
  background:#1d293b;padding:22px;
  border-radius:18px;
  border:1px solid #34445d;
