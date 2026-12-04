@@ -1,1 +1,276 @@
 
+
+
+
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GK KESARI AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🦁 GK KESARI AI</div>
+    <div class="status">● AI ONLINE</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>नमस्कार! स्वागत है आपका</h1>
+        <p>आपका अपना स्मार्ट ज्ञान साथी</p>
+    </section>
+
+    <section class="robot-section">
+        <div class="robot">🤖</div>
+        <h2>Kesari AI Assistant</h2>
+        <p>मुझसे कुछ भी पूछिए।</p>
+        <button class="mic-button" onclick="startVoice()">🎙️</button>
+        <p class="hint">बोलकर सवाल पूछने के लिए माइक दबाएँ</p>
+    </section>
+
+    <section class="categories">
+        <button onclick="setTopic('भारत का सामान्य ज्ञान')">🇮🇳 GK ज्ञान</button>
+        <button onclick="setTopic('आज का राशिफल')">🔮 राशिफल</button>
+        <button onclick="setTopic('English vocabulary और grammar')">📚 English</button>
+    </section>
+
+    <section class="question-area">
+        <h3>💡 अपना सवाल पूछें</h3>
+
+        <textarea id="question"
+        placeholder="यहाँ अपना सवाल लिखें..."></textarea>
+
+        <button class="ask-button" onclick="askAI()">
+            पूछें ➜
+        </button>
+
+        <button class="new-button" onclick="newQuestion()">
+            ✨ नया GK प्रश्न
+        </button>
+    </section>
+
+    <section class="answer-area">
+        <h3>🤖 KESARI AI का जवाब</h3>
+        <div id="answer">आपका जवाब यहाँ दिखाई देगा।</div>
+        <button class="speak-button" onclick="speakAnswer()">
+            🔊 जवाब सुनें
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 GK KESARI AI | आपका ज्ञान, हमारी पहचान
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
+:25px auto;
+ background:#1d293b;padding:22px;
+ border-radius:18px;
+ border:1px solid #34445d;
+}
+h1{text-align:center;color:#ffc247}
+.sub{text-align:center;color:#b8c5d8}
+select,button{
+ width:100%;padding:14px;margin:10px 0;
+ border:0;border-radius:9px;font-size:16px;
+}
+select{background:#fff;color:#111}
+button{
+ background:#ffc247;color:#172033;
+ font-weight:bold;cursor:pointer;
+}
+.option{
+ background:#293950;color:white;
+ border:1px solid #53647d;
+ text-align:left;
+}
+.option:disabled{opacity:1}
+.option.correct{background:#176c43}
+.option.wrong{background:#9c3030}
+#question{
+ font-size:19px;line-height:1.7;
+ margin:22px 0;
+}
+#status,#explanation{
+ padding:12px;border-radius:8px;
+ margin-top:12px;line-height:1.6;
+}
+#status{color:#ffd16d}
+#explanation{background:#293950}
+#score{text-align:center;color:#83e6a9}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>👑 GK KESARI AI</h1>
+<p class="sub">Manohar Lal | Smart General Knowledge</p>
+
+<select id="topic">
+<option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+<option value="भारत का इतिहास">भारत का इतिहास</option>
+<option value="भारतीय भूगोल">भारतीय भूगोल</option>
+<option value="भारतीय संविधान">भारतीय संविधान</option>
+<option value="विज्ञान">विज्ञान</option>
+<option value="खेलकूद">खेलकूद</option>
+<option value="करंट अफेयर्स">करंट अफेयर्स</option>
+<option value="राजस्थान सामान्य ज्ञान">राजस्थान सामान्य ज्ञान</option>
+<option value="हिमाचल प्रदेश सामान्य ज्ञान">हिमाचल प्रदेश सामान्य ज्ञान</option>
+</select>
+
+<button id="startBtn" onclick="loadQuestion()">
+🚀 नया सवाल शुरू करें
+</button>
+
+<div id="quiz" class="hidden">
+ <div id="score">सही जवाब: 0 | प्रश्न: 0</div>
+ <div id="question"></div>
+
+ <div id="options"></div>
+
+ <div id="status"></div>
+ <div id="explanation" class="hidden"></div>
+
+ <button id="nextBtn" class="hidden"
+ onclick="loadQuestion()">अगला सवाल ➜</button>
+</div>
+
+</div>
+
+<script>
+let history = [];
+let correct = 0;
+let total = 0;
+let current = null;
+let answered = false;
+
+try {
+ history = JSON.parse(
+ localStorage.getItem("gkKesariHistory") || "[]"
+ );
+} catch(e) {
+ history = [];
+}
+
+async function loadQuestion(){
+
+ const startBtn = document.getElementById("startBtn");
+ const nextBtn = document.getElementById("nextBtn");
+
+ startBtn.disabled = true;
+ nextBtn.disabled = true;
+
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("question").textContent =
+ "नया सवाल तैयार हो रहा है...";
+
+ document.getElementById("options").innerHTML = "";
+ document.getElementById("status").textContent = "";
+ document.getElementById("explanation").classList.add("hidden");
+ nextBtn.classList.add("hidden");
+
+ try{
+  const response = await fetch("/api/question",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    topic:document.getElementById("topic").value,
+    history:history.slice(-40)
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "सर्वर में समस्या");
+  }
+
+  current = data;
+  answered = false;
+
+  document.getElementById("question").textContent =
+   "प्रश्न: " + data.question;
+
+  const optionsDiv = document.getElementById("options");
+  ["A","B","C","D"].forEach(key=>{
+   const btn = document.createElement("button");
+   btn.className = "option";
+   btn.textContent = key + ". " + data.options[key];
+   btn.onclick = ()=>checkAnswer(key,btn);
+   optionsDiv.appendChild(btn);
+  });
+
+  history.push(data.question);
+  history = history.slice(-40);
+
+  localStorage.setItem(
+   "gkKesariHistory",JSON.stringify(history)
+  );
+
+  updateScore();
+
+ }catch(error){
+  document.getElementById("question").textContent =
+   "⚠️ " + error.message;
+  document.getElementById("status").textContent =
+   "कृपया कुछ देर बाद फिर कोशिश करें।";
+ }
+
+ startBtn.disabled = false;
+ nextBtn.disabled = false;
+}
+
+function checkAnswer(selected,button){
+
+ if(answered || !current) return;
+ answered = true;
+ total++;
+
+ const answer = current.answer;
+ const buttons = document.querySelectorAll(".option");
+
+ buttons.forEach(btn=>{
+  btn.disabled = true;
+  if(btn.textContent.startsWith(answer + ".")){
+   btn.classList.add("correct");
+  }
+ });
+
+ if(selected === answer){
+  correct++;
+  document.getElementById("status").textContent =
+   "✅ बिल्कुल सही जवाब!";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("status").textContent =
+   "❌ गलत जवाब! सही उत्तर: " + answer;
+ }
+
+ document.getElementById("explanation").textContent =
+  "व्याख्या: " + current.explanation;
+
+ document.getElementById("explanation").classList.remove("hidden");
+ document.getElementById("nextBtn").classList.remove("hidden");
+
+ updateScore();
+}
+
+function updateScore(){
+ document.getElementById("score").textContent =
+ "सही जवाब: " + correct + " | कुल प्रश्न: " + total;
+}
+</script>
+
+</body>
+</html>
+
